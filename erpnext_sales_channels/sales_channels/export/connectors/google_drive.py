@@ -12,17 +12,30 @@ from frappe import _
 from frappe.integrations.google_oauth import GoogleOAuth
 from frappe.utils import cint
 
+from erpnext_sales_channels.sales_channels.export.filename import (
+	catalog_upload_filename,
+	should_overwrite_existing_file,
+)
+
 
 class GoogleDriveConnector:
 	def send(self, export_doc, package):
 		service = get_drive_service(export_doc)
 		folder_id = ensure_folder(service, export_doc)
-		upload_file(service, folder_id, package["path"], package["filename"])
+		overwrite = should_overwrite_existing_file(export_doc)
+		filename = catalog_upload_filename(package["filename"], overwrite)
+		upload_file(service, folder_id, package["path"], filename, overwrite=overwrite)
 
 		if package.get("images_dir"):
 			images_folder = ensure_child_folder(service, folder_id, "images")
 			for filename in os.listdir(package["images_dir"]):
-				upload_file(service, images_folder, os.path.join(package["images_dir"], filename), filename)
+				upload_file(
+					service,
+					images_folder,
+					os.path.join(package["images_dir"], filename),
+					filename,
+					overwrite=True,
+				)
 
 
 def get_drive_service(export_doc):
@@ -79,10 +92,30 @@ def create_folder(service, name, parent_id=None):
 	return folder["id"]
 
 
-def upload_file(service, parent_id, path, filename):
-	media = MediaFileUpload(path, resumable=True)
-	body = {"name": filename, "parents": [parent_id]}
+def find_file(service, name, parent_id):
+	safe_name = name.replace("\\", "\\\\").replace("'", "\\'")
+	query = (
+		f"name='{safe_name}' and '{parent_id}' in parents and trashed=false"
+		" and mimeType!='application/vnd.google-apps.folder'"
+	)
 	try:
+		result = service.files().list(q=query, fields="files(id,name)").execute()
+	except HttpError as exc:
+		frappe.throw(_("Google Drive file lookup failed: {0}").format(exc))
+	files = result.get("files") or []
+	return files[0]["id"] if files else None
+
+
+def upload_file(service, parent_id, path, filename, overwrite=True):
+	media = MediaFileUpload(path, resumable=True)
+	try:
+		if overwrite:
+			existing_id = find_file(service, filename, parent_id)
+			if existing_id:
+				service.files().update(fileId=existing_id, media_body=media, fields="id").execute()
+				return
+
+		body = {"name": filename, "parents": [parent_id]}
 		service.files().create(body=body, media_body=media, fields="id").execute()
 	except HttpError as exc:
 		frappe.throw(_("Google Drive upload failed: {0}").format(exc))
