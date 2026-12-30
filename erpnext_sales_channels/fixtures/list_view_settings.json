@@ -1,0 +1,30 @@
+[
+ {
+  "allow_edit": 0,
+  "disable_auto_refresh": 0,
+  "disable_automatic_recency_filters": 0,
+  "disable_comment_count": 0,
+  "disable_count": 0,
+  "disable_sidebar_stats": 0,
+  "docstatus": 0,
+  "doctype": "List View Settings",
+  "fields": "[{\"fieldname\":\"channel_name\",\"label\":\"Channel Name\"},{\"fieldname\":\"status_field\",\"label\":\"Status\"},{\"fieldname\":\"channel_type\",\"label\":\"Channel Type\"}]",
+  "modified": "2026-12-30 11:15:09.699591",
+  "name": "Sales Channel",
+  "total_fields": "6"
+ },
+ {
+  "allow_edit": 0,
+  "disable_auto_refresh": 0,
+  "disable_automatic_recency_filters": 0,
+  "disable_comment_count": 0,
+  "disable_count": 0,
+  "disable_sidebar_stats": 0,
+  "docstatus": 0,
+  "doctype": "List View Settings",
+  "fields": "[{\"fieldname\":\"export_method\",\"label\":\"Export Method\"},{\"fieldname\":\"status_field\",\"label\":\"Status\"},{\"fieldname\":\"sales_channel\",\"label\":\"Sales Channel\"},{\"fieldname\":\"last_run_status\",\"label\":\"Last Run Status\"},{\"fieldname\":\"last_run_on\",\"label\":\"Last Run On\"}]",
+  "modified": "2026-12-30 11:19:46.835518",
+  "name": "Sales Channel Export",
+  "total_fields": "6"
+ }
+]

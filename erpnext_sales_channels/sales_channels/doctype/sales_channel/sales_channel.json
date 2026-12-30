@@ -1,0 +1,259 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "SAL-SCH-.#####",
+ "creation": "2026-07-03 11:24:47.653401",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "channel_name",
+  "disabled",
+  "requires_barcode",
+  "column_break_uqcn",
+  "company",
+  "customer",
+  "sales_partner",
+  "prices_section",
+  "selling_price_list",
+  "column_break_kjtv",
+  "recommended_price_list",
+  "section_break_ovot",
+  "stock_warehouses",
+  "more_information_section",
+  "channel_type",
+  "website",
+  "weight_uom",
+  "column_break_lqgd",
+  "notes",
+  "catalog_section",
+  "description_format",
+  "languages",
+  "accounting_tab",
+  "cost_center",
+  "payment_terms_template",
+  "dashboard_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "channel_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Channel Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "default": "0",
+   "fieldname": "requires_barcode",
+   "fieldtype": "Check",
+   "label": "Requires Barcode"
+  },
+  {
+   "fieldname": "column_break_uqcn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "sales_partner",
+   "fieldtype": "Link",
+   "label": "Sales Partner",
+   "options": "Sales Partner"
+  },
+  {
+   "fieldname": "prices_section",
+   "fieldtype": "Section Break",
+   "label": "Prices"
+  },
+  {
+   "fieldname": "selling_price_list",
+   "fieldtype": "Link",
+   "label": "Selling Price List",
+   "link_filters": "[[\"Price List\",\"selling\",\"=\",1]]",
+   "options": "Price List",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_kjtv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "recommended_price_list",
+   "fieldtype": "Link",
+   "label": "Recommended Price List",
+   "link_filters": "[[\"Price List\",\"selling\",\"=\",1]]",
+   "options": "Price List",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_ovot",
+   "fieldtype": "Section Break",
+   "label": "Stock"
+  },
+  {
+   "fieldname": "stock_warehouses",
+   "fieldtype": "Table",
+   "label": "Stock Warehouses",
+   "options": "Sales Channel Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "more_information_section",
+   "fieldtype": "Section Break",
+   "label": "More Information"
+  },
+  {
+   "fieldname": "channel_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Channel Type",
+   "options": "Online Store\nMarketplace\nSocial Commerce\nStore\nOther"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website"
+  },
+  {
+   "fieldname": "weight_uom",
+   "fieldtype": "Link",
+   "label": "Weight UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "column_break_lqgd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "catalog_section",
+   "fieldtype": "Section Break",
+   "label": "Catalog"
+  },
+  {
+   "default": "HTML",
+   "fieldname": "description_format",
+   "fieldtype": "Select",
+   "label": "Description Format",
+   "options": "HTML\nPlain Text"
+  },
+  {
+   "fieldname": "languages",
+   "fieldtype": "Table",
+   "label": "Languages",
+   "options": "Sales Channel Language"
+  },
+  {
+   "fieldname": "accounting_tab",
+   "fieldtype": "Tab Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "payment_terms_template",
+   "fieldtype": "Link",
+   "label": "Payment Terms Template",
+   "options": "Payment Terms Template"
+  },
+  {
+   "fieldname": "dashboard_tab",
+   "fieldtype": "Tab Break",
+   "label": "Dashboard",
+   "show_dashboard": 1
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Sales Channel Item",
+   "link_fieldname": "sales_channel"
+  },
+  {
+   "link_doctype": "Sales Channel Export",
+   "link_fieldname": "sales_channel"
+  }
+ ],
+ "modified": "2026-12-30 11:24:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sales Channels",
+ "name": "Sales Channel",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Channels Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Channels User"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Sales User"
+  }
+ ],
+ "search_fields": "channel_name,customer,company",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "channel_name",
+ "track_changes": 1
+}

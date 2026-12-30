@@ -1,0 +1,51 @@
+{
+ "actions": [],
+ "creation": "2026-12-30 00:50:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "languages",
+  "confirm_language_deletion"
+ ],
+ "fields": [
+  {
+   "fieldname": "languages",
+   "fieldtype": "Table",
+   "label": "Languages",
+   "options": "Sales Channels Language"
+  },
+  {
+   "default": "0",
+   "fieldname": "confirm_language_deletion",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Confirm Language Deletion"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-30 00:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sales Channels",
+ "name": "Sales Channels Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "Sales Channels Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

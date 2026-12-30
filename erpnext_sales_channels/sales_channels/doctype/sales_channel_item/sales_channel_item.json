@@ -1,0 +1,300 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:{sales_channel}-{item_code}",
+ "creation": "2026-07-03 13:12:26.438634",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "channel_section",
+  "sales_channel",
+  "sales_channel_name",
+  "column_break_gems",
+  "disabled",
+  "index_key",
+  "requires_barcode",
+  "item_section",
+  "item_code",
+  "item_name",
+  "barcode",
+  "column_break_rdod",
+  "item_group",
+  "brand",
+  "stock_uom",
+  "pricing_section",
+  "selling_rate",
+  "column_break_wpds",
+  "recommended_rate",
+  "channel_product_section",
+  "category_name",
+  "product_color",
+  "column_break_hiaz",
+  "weight_uom",
+  "weight_per_unit",
+  "content_tab",
+  "content_html",
+  "use_default_images",
+  "content_translations",
+  "content_images"
+ ],
+ "fields": [
+  {
+   "fieldname": "channel_section",
+   "fieldtype": "Section Break",
+   "label": "Channel"
+  },
+  {
+   "fieldname": "sales_channel",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Sales Channel",
+   "options": "Sales Channel",
+   "reqd": 1,
+   "search_index": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "sales_channel_name",
+   "fieldtype": "Data",
+   "is_virtual": 1,
+   "label": "Sales Channel Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_gems",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "fieldname": "index_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Channel Item",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "fetch_from": "sales_channel.requires_barcode",
+   "fieldname": "requires_barcode",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Requires Barcode"
+  },
+  {
+   "fieldname": "item_section",
+   "fieldtype": "Section Break",
+   "label": "Item"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Item Code",
+   "options": "Item",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fetch_if_empty": 1,
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "barcode",
+   "fieldtype": "Select",
+   "label": "Barcode",
+   "mandatory_depends_on": "eval:doc.requires_barcode == 1",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_rdod",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "item_code.item_group",
+   "fetch_if_empty": 1,
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Item Group",
+   "options": "Item Group",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "item_code.brand",
+   "fetch_if_empty": 1,
+   "fieldname": "brand",
+   "fieldtype": "Link",
+   "label": "Brand",
+   "no_copy": 1,
+   "options": "Brand",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "item_code.stock_uom",
+   "fetch_if_empty": 1,
+   "fieldname": "stock_uom",
+   "fieldtype": "Link",
+   "label": "Stock UOM",
+   "no_copy": 1,
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pricing_section",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "fieldname": "selling_rate",
+   "fieldtype": "Currency",
+   "is_virtual": 1,
+   "label": "Selling Rate",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_wpds",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "recommended_rate",
+   "fieldtype": "Currency",
+   "is_virtual": 1,
+   "label": "Recommended Rate",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "channel_product_section",
+   "fieldtype": "Section Break",
+   "label": "Channel Product"
+  },
+  {
+   "fieldname": "category_name",
+   "fieldtype": "Data",
+   "label": "Category Name"
+  },
+  {
+   "fieldname": "product_color",
+   "fieldtype": "Data",
+   "label": "Product Color"
+  },
+  {
+   "fieldname": "column_break_hiaz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "sales_channel.weight_uom",
+   "fetch_if_empty": 1,
+   "fieldname": "weight_uom",
+   "fieldtype": "Link",
+   "label": "Weight UOM",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weight_per_unit",
+   "fieldtype": "Float",
+   "label": "Weight Per Unit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "content_tab",
+   "fieldtype": "Tab Break",
+   "label": "Content"
+  },
+  {
+   "fieldname": "content_html",
+   "fieldtype": "HTML",
+   "label": "Content"
+  },
+  {
+   "default": "1",
+   "fieldname": "use_default_images",
+   "fieldtype": "Check",
+   "label": "Images From Default"
+  },
+  {
+   "depends_on": "eval:!doc.use_default_images",
+   "fieldname": "content_images",
+   "fieldtype": "Table",
+   "label": "Images",
+   "options": "Sales Channel Item Image"
+  },
+  {
+   "fieldname": "content_translations",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Translations",
+   "options": "Sales Channel Item Translation"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-30 12:02:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sales Channels",
+ "name": "Sales Channel Item",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Channels Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Channels User",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Sales User"
+  }
+ ],
+ "search_fields": "item_code,item_name,sales_channel,barcode",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

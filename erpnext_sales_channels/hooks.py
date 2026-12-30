@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -26,7 +26,7 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/erpnext_sales_channels/css/erpnext_sales_channels.css"
-# app_include_js = "/assets/erpnext_sales_channels/js/erpnext_sales_channels.js"
+app_include_js = "/assets/erpnext_sales_channels/js/content_tabs.js?v=4"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/erpnext_sales_channels/css/erpnext_sales_channels.css"
@@ -82,8 +82,9 @@ app_license = "mit"
 # Installation
 # ------------
 
-# before_install = "erpnext_sales_channels.install.before_install"
-# after_install = "erpnext_sales_channels.install.after_install"
+before_install = "erpnext_sales_channels.install.before_install"
+after_install = "erpnext_sales_channels.install.after_install"
+after_migrate = "erpnext_sales_channels.install.after_migrate"
 
 # Uninstallation
 # ------------
@@ -148,23 +149,22 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"erpnext_sales_channels.tasks.all"
-# 	],
-# 	"daily": [
-# 		"erpnext_sales_channels.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"erpnext_sales_channels.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"erpnext_sales_channels.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"erpnext_sales_channels.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"hourly": [
+		"erpnext_sales_channels.sales_channels.export.runner.run_due_exports",
+	],
+}
+
+doctype_js = {
+	"Item": "public/js/item.js",
+}
+
+fixtures = [
+	{
+		"doctype": "List View Settings",
+		"filters": [["name", "in", ["Sales Channel", "Sales Channel Export"]]],
+	},
+]
 
 # Testing
 # -------
@@ -174,9 +174,9 @@ app_license = "mit"
 # Overriding Methods
 # ------------------------------
 #
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "erpnext_sales_channels.event.get_events"
-# }
+override_whitelisted_methods = {
+	"frappe.integrations.google_oauth.callback": "erpnext_sales_channels.sales_channels.export.google_callback.callback",
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
@@ -246,4 +246,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-
