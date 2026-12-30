@@ -1,0 +1,305 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "SAL-SCH-EXP-.#####",
+ "creation": "2026-12-30 01:10:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sales_channel",
+  "export_method",
+  "export_format",
+  "include_images",
+  "disabled",
+  "column_break_kpdn",
+  "schedule",
+  "schedule_weekday",
+  "schedule_time",
+  "email_section",
+  "email_recipients",
+  "email_subject",
+  "email_message",
+  "ftp_section",
+  "ftp_host",
+  "ftp_port",
+  "ftp_user",
+  "ftp_password",
+  "ftp_path",
+  "ftp_passive",
+  "google_drive_section",
+  "drive_folder_name",
+  "authorize_google_drive_access",
+  "column_break_drive",
+  "drive_folder_id",
+  "refresh_token",
+  "authorization_code",
+  "status_section",
+  "last_run_on",
+  "last_run_status",
+  "last_exported_count",
+  "last_skipped_count",
+  "last_error"
+ ],
+ "fields": [
+  {
+   "fieldname": "sales_channel",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Sales Channel",
+   "options": "Sales Channel",
+   "reqd": 1
+  },
+  {
+   "fieldname": "export_method",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Export Method",
+   "options": "Email\nFTP\nGoogle Drive",
+   "reqd": 1
+  },
+  {
+   "default": "JSON",
+   "fieldname": "export_format",
+   "fieldtype": "Select",
+   "label": "Export Format",
+   "options": "JSON\nXML\nExcel",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "default": "Manual",
+   "fieldname": "schedule",
+   "fieldtype": "Select",
+   "label": "Schedule",
+   "options": "Manual\nDaily\nWeekly",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.schedule=='Weekly'",
+   "fieldname": "schedule_weekday",
+   "fieldtype": "Select",
+   "label": "Weekday",
+   "mandatory_depends_on": "eval:doc.schedule=='Weekly'",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.export_method=='FTP' || doc.export_method=='Google Drive'",
+   "fieldname": "include_images",
+   "fieldtype": "Check",
+   "label": "Include Images"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='Email'",
+   "fieldname": "email_section",
+   "fieldtype": "Section Break",
+   "label": "Email"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='Email'",
+   "fieldname": "email_recipients",
+   "fieldtype": "Small Text",
+   "label": "Recipients",
+   "mandatory_depends_on": "eval:doc.export_method=='Email'"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='Email'",
+   "fieldname": "email_subject",
+   "fieldtype": "Data",
+   "label": "Subject"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='Email'",
+   "fieldname": "email_message",
+   "fieldtype": "Text Editor",
+   "label": "Message"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='FTP'",
+   "fieldname": "ftp_section",
+   "fieldtype": "Section Break",
+   "label": "FTP"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='FTP'",
+   "fieldname": "ftp_host",
+   "fieldtype": "Data",
+   "label": "Host",
+   "mandatory_depends_on": "eval:doc.export_method=='FTP'"
+  },
+  {
+   "default": "21",
+   "depends_on": "eval:doc.export_method=='FTP'",
+   "fieldname": "ftp_port",
+   "fieldtype": "Int",
+   "label": "Port"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='FTP'",
+   "fieldname": "ftp_user",
+   "fieldtype": "Data",
+   "label": "User",
+   "mandatory_depends_on": "eval:doc.export_method=='FTP'"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='FTP'",
+   "fieldname": "ftp_password",
+   "fieldtype": "Password",
+   "label": "Password"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='FTP'",
+   "fieldname": "ftp_path",
+   "fieldtype": "Data",
+   "label": "Remote Path"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.export_method=='FTP'",
+   "fieldname": "ftp_passive",
+   "fieldtype": "Check",
+   "label": "Passive Mode"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='Google Drive'",
+   "fieldname": "google_drive_section",
+   "fieldtype": "Section Break",
+   "label": "Google Drive"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='Google Drive'",
+   "fieldname": "drive_folder_name",
+   "fieldtype": "Data",
+   "label": "Folder Name",
+   "mandatory_depends_on": "eval:doc.export_method=='Google Drive'"
+  },
+  {
+   "depends_on": "eval:doc.export_method=='Google Drive' && !doc.__islocal",
+   "fieldname": "authorize_google_drive_access",
+   "fieldtype": "Button",
+   "label": "Authorize Google Drive Access"
+  },
+  {
+   "fieldname": "column_break_drive",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "drive_folder_id",
+   "fieldtype": "Data",
+   "label": "Folder ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "refresh_token",
+   "fieldtype": "Password",
+   "hidden": 1,
+   "label": "Refresh Token"
+  },
+  {
+   "fieldname": "authorization_code",
+   "fieldtype": "Password",
+   "hidden": 1,
+   "label": "Authorization Code"
+  },
+  {
+   "fieldname": "status_section",
+   "fieldtype": "Section Break",
+   "label": "Last Run"
+  },
+  {
+   "fieldname": "last_run_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Last Run On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_run_status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Last Run Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_exported_count",
+   "fieldtype": "Int",
+   "label": "Exported Items",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_skipped_count",
+   "fieldtype": "Int",
+   "label": "Skipped Items",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.schedule=='Daily' || doc.schedule=='Weekly'",
+   "fieldname": "schedule_time",
+   "fieldtype": "Time",
+   "label": "Time",
+   "mandatory_depends_on": "eval:doc.schedule=='Daily' || doc.schedule=='Weekly'"
+  },
+  {
+   "fieldname": "column_break_kpdn",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-30 11:24:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sales Channels",
+ "name": "Sales Channel Export",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Channels Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Channels User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "export_method",
+ "track_changes": 1
+}

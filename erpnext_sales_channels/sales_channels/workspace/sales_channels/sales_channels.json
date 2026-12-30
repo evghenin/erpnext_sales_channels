@@ -1,0 +1,115 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"sc_header\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Sales Channels</b></span>\",\"col\":12}},{\"id\":\"sc_channel\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Channel\",\"col\":3}},{\"id\":\"sc_item\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Channel Item\",\"col\":3}},{\"id\":\"sc_content\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Item Content\",\"col\":3}},{\"id\":\"sc_export\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Channel Export\",\"col\":3}},{\"id\":\"sc_spacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"sc_card\",\"type\":\"card\",\"data\":{\"card_name\":\"Masters\",\"col\":4}}]",
+ "creation": "2026-12-29 18:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "sell",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Sales Channels",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Masters",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Channel",
+   "link_count": 0,
+   "link_to": "Sales Channel",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Channel Item",
+   "link_count": 0,
+   "link_to": "Sales Channel Item",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Item Content",
+   "link_count": 0,
+   "link_to": "Item Content",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Channel Export",
+   "link_count": 0,
+   "link_to": "Sales Channel Export",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Channels Settings",
+   "link_count": 0,
+   "link_to": "Sales Channels Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-30 01:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sales Channels",
+ "name": "Sales Channels",
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 25.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Sales Channel",
+   "link_to": "Sales Channel",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Sales Channel Item",
+   "link_to": "Sales Channel Item",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Item Content",
+   "link_to": "Item Content",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Sales Channel Export",
+   "link_to": "Sales Channel Export",
+   "type": "DocType"
+  }
+ ],
+ "title": "Sales Channels",
+ "type": "Workspace"
+}
