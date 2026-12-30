@@ -16,6 +16,7 @@
   "item_section",
   "item_code",
   "item_name",
+  "image",
   "barcode",
   "column_break_rdod",
   "item_group",
@@ -33,8 +34,13 @@
   "weight_per_unit",
   "content_tab",
   "content_html",
-  "use_default_images",
   "content_translations",
+  "name_section",
+  "name_html",
+  "description_section",
+  "description_html",
+  "images_section",
+  "use_default_images",
   "content_images"
  ],
  "fields": [
@@ -46,7 +52,6 @@
   {
    "fieldname": "sales_channel",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Sales Channel",
    "options": "Sales Channel",
@@ -55,10 +60,11 @@
    "set_only_once": 1
   },
   {
+   "fetch_from": "sales_channel.channel_name",
    "fieldname": "sales_channel_name",
    "fieldtype": "Data",
-   "is_virtual": 1,
-   "label": "Sales Channel Name",
+   "in_list_view": 1,
+   "label": "Channel Name",
    "read_only": 1
   },
   {
@@ -107,8 +113,19 @@
    "fetch_if_empty": 1,
    "fieldname": "item_name",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Item Name",
    "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fetch_from": "item_code.image",
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Image",
+   "no_copy": 1,
+   "options": "image",
    "read_only": 1
   },
   {
@@ -221,28 +238,53 @@
    "label": "Content"
   },
   {
-   "default": "1",
-   "fieldname": "use_default_images",
-   "fieldtype": "Check",
-   "label": "Images From Default"
-  },
-  {
-   "depends_on": "eval:!doc.use_default_images",
-   "fieldname": "content_images",
-   "fieldtype": "Table",
-   "label": "Images",
-   "options": "Sales Channel Item Image"
-  },
-  {
    "fieldname": "content_translations",
    "fieldtype": "Table",
    "hidden": 1,
    "label": "Translations",
    "options": "Sales Channel Item Translation"
+  },
+  {
+   "fieldname": "name_section",
+   "fieldtype": "Section Break",
+   "label": "Name"
+  },
+  {
+   "fieldname": "name_html",
+   "fieldtype": "HTML",
+   "label": "Name"
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description_html",
+   "fieldtype": "HTML",
+   "label": "Description"
+  },
+  {
+   "fieldname": "images_section",
+   "fieldtype": "Section Break",
+   "label": "Images"
+  },
+  {
+   "default": "1",
+   "fieldname": "use_default_images",
+   "fieldtype": "Check",
+   "label": "Use Images from Item Content"
+  },
+  {
+   "fieldname": "content_images",
+   "fieldtype": "Table",
+   "label": "Images",
+   "options": "Sales Channel Item Image"
   }
  ],
+ "image_field": "image",
  "links": [],
- "modified": "2026-12-30 12:02:00.000000",
+ "modified": "2026-12-30 22:45:00.000000",
  "modified_by": "Administrator",
  "module": "Sales Channels",
  "name": "Sales Channel Item",
@@ -296,5 +338,6 @@
  "search_fields": "item_code,item_name,sales_channel,barcode",
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "item_name"
 }

@@ -1,0 +1,21 @@
+.sales-channel-content {
+	margin-bottom: 10px;
+}
+
+.sales-channel-content .btn-group {
+	margin-bottom: 0;
+}
+
+.item-name-field .help-box,
+.description-editor .help-box {
+	margin-bottom: 0;
+}
+
+.image-url-link {
+	word-break: break-all;
+}
+
+.frappe-control[data-fieldname="content_images"]:has(.grid-footer.hidden) .form-grid,
+.frappe-control[data-fieldname="images"]:has(.grid-footer.hidden) .form-grid {
+	margin-bottom: 16px;
+}

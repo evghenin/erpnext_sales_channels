@@ -25,8 +25,11 @@ required_apps = ["erpnext"]
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/erpnext_sales_channels/css/erpnext_sales_channels.css"
-app_include_js = "/assets/erpnext_sales_channels/js/content_tabs.js?v=4"
+app_include_css = "/assets/erpnext_sales_channels/css/content_tabs.css?v=7"
+app_include_js = [
+	"/assets/erpnext_sales_channels/js/content_tabs.js?v=13",
+	"/assets/erpnext_sales_channels/js/image_list.js?v=3",
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/erpnext_sales_channels/css/erpnext_sales_channels.css"
@@ -138,13 +141,14 @@ after_migrate = "erpnext_sales_channels.install.after_migrate"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Item": {
+		"on_update": "erpnext_sales_channels.sales_channels.item_image.sync_from_item",
+	},
+	"Sales Channel": {
+		"on_update": "erpnext_sales_channels.sales_channels.item_image.sync_from_sales_channel",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
@@ -162,7 +166,7 @@ doctype_js = {
 fixtures = [
 	{
 		"doctype": "List View Settings",
-		"filters": [["name", "in", ["Sales Channel", "Sales Channel Export"]]],
+		"filters": [["name", "in", ["Sales Channel", "Sales Channel Export", "Item Content", "Sales Channel Item"]]],
 	},
 ]
 

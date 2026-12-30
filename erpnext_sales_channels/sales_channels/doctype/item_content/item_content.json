@@ -7,8 +7,14 @@
  "field_order": [
   "item",
   "item_name",
+  "image",
   "content_html",
   "translations",
+  "name_section",
+  "name_html",
+  "description_section",
+  "description_html",
+  "images_section",
   "images"
  ],
  "fields": [
@@ -26,7 +32,17 @@
    "fetch_from": "item.item_name",
    "fieldname": "item_name",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "item.image",
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Image",
+   "options": "image",
    "read_only": 1
   },
   {
@@ -42,14 +58,40 @@
    "options": "Item Content Translation"
   },
   {
+   "fieldname": "name_section",
+   "fieldtype": "Section Break",
+   "label": "Name"
+  },
+  {
+   "fieldname": "name_html",
+   "fieldtype": "HTML",
+   "label": "Name"
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description_html",
+   "fieldtype": "HTML",
+   "label": "Description"
+  },
+  {
+   "fieldname": "images_section",
+   "fieldtype": "Section Break",
+   "label": "Images"
+  },
+  {
    "fieldname": "images",
    "fieldtype": "Table",
    "label": "Images",
    "options": "Item Content Image"
   }
  ],
+ "image_field": "image",
  "links": [],
- "modified": "2026-12-30 10:58:00.000000",
+ "modified": "2026-12-30 22:42:00.000000",
  "modified_by": "Administrator",
  "module": "Sales Channels",
  "name": "Item Content",
@@ -90,9 +132,10 @@
    "write": 1
   }
  ],
+ "search_fields": "item,item_name",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "title_field": "item",
+ "title_field": "item_name",
  "track_changes": 1
 }

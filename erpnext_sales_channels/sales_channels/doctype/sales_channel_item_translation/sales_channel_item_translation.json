@@ -25,18 +25,18 @@
    "fieldname": "use_default_item_name",
    "fieldtype": "Check",
    "in_list_view": 1,
-   "label": "Item Name From Default"
+   "label": "Use Name from Item Content"
   },
   {
    "fieldname": "item_name",
    "fieldtype": "Data",
-   "label": "Item Name"
+   "label": "Name"
   },
   {
    "default": "1",
    "fieldname": "use_default_description",
    "fieldtype": "Check",
-   "label": "Description From Default"
+   "label": "Use Description from Item Content"
   },
   {
    "fieldname": "description",
