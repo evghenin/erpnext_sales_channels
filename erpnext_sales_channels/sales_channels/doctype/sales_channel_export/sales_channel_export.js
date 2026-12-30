@@ -13,6 +13,12 @@ frappe.ui.form.on("Sales Channel Export", {
 			});
 		}
 
+		if (frm.fields_dict.last_error) {
+			frm.fields_dict.last_error.$wrapper
+				.find(".like-disabled-input")
+				.css("white-space", "pre-wrap");
+		}
+
 		if (!frm.is_new()) {
 			frm.add_custom_button(__("Export Now"), () => {
 				frappe.call({
@@ -21,15 +27,7 @@ frappe.ui.form.on("Sales Channel Export", {
 					freeze: true,
 					callback(r) {
 						frm.reload_doc();
-						if (r.message) {
-							frappe.msgprint(
-								__("Exported Items: {0}. Skipped Items: {1}. {2}", [
-									r.message.last_exported_count,
-									r.message.last_skipped_count,
-									r.message.last_error || "",
-								])
-							);
-						}
+						show_export_result(r.message);
 					},
 				});
 			});
@@ -51,3 +49,25 @@ frappe.ui.form.on("Sales Channel Export", {
 		});
 	},
 });
+
+function show_export_result(result) {
+	if (!result) {
+		return;
+	}
+
+	const exported = result.last_exported_count || 0;
+	const skipped = result.last_skipped_count || 0;
+	const failed = result.last_run_status === "Failed";
+	const lines = [__("Exported Items: {0}. Skipped Items: {1}.", [exported, skipped])];
+	const detail = result.skip_summary || (failed ? result.last_error : "");
+	if (detail) {
+		lines.push("");
+		lines.push(...String(detail).split("\n"));
+	}
+
+	frappe.msgprint({
+		title: failed ? __("Export Failed") : __("Export Completed"),
+		indicator: failed ? "red" : skipped ? "orange" : "green",
+		message: lines.map((line) => frappe.utils.escape_html(line)).join("<br>"),
+	});
+}

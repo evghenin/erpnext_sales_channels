@@ -345,6 +345,59 @@ class TestSalesChannelCatalog(FrappeTestCase):
 		self.assertEqual(export_doc.last_exported_count, 0)
 		self.assertIn("No items to export", export_doc.last_error)
 
+	def test_skipped_report_has_summary_and_item_list(self):
+		from erpnext_sales_channels.sales_channels.export.runner import skipped_report
+
+		text = skipped_report(
+			[
+				{"item_code": "SKU1", "reason": "Item Content is missing"},
+				{"item_code": "SKU2", "reason": "Item Content is missing"},
+				{"item_code": "SKU3", "reason": "No export images"},
+			]
+		)
+		self.assertEqual(
+			text,
+			"Item Content is missing: 2\n"
+			"No export images: 1\n"
+			"\n"
+			"SKU1: Item Content is missing\n"
+			"SKU2: Item Content is missing\n"
+			"SKU3: No export images",
+		)
+
+	def test_skipped_items_are_saved_one_per_line(self):
+		first = self.make_catalog_item()
+		second = self.make_catalog_item()
+		channel = self.make_channel(languages=["en"])
+		self.make_channel_item(channel.name, first.name)
+		self.make_channel_item(channel.name, second.name)
+		export_doc = frappe.get_doc(
+			{
+				"doctype": "Sales Channel Export",
+				"sales_channel": channel.name,
+				"export_method": "Email",
+				"export_format": "JSON",
+				"schedule": "Manual",
+				"email_recipients": "partner@example.com",
+				"email_subject": "Catalog",
+			}
+		).insert()
+
+		with patch("frappe.sendmail") as sendmail:
+			from erpnext_sales_channels.sales_channels.export.runner import run_export
+
+			run_export(export_doc.name)
+			sendmail.assert_not_called()
+
+		export_doc.reload()
+		self.assertEqual(export_doc.last_run_status, "Failed")
+		self.assertEqual(export_doc.last_skipped_count, 2)
+		self.assertIn("No items to export", export_doc.last_error)
+		self.assertIn("Item Content is missing: 2", export_doc.last_error)
+		self.assertIn(f"{first.name}: Item Content is missing", export_doc.last_error)
+		self.assertIn(f"{second.name}: Item Content is missing", export_doc.last_error)
+		self.assertIn("\n\n", export_doc.last_error)
+
 	def test_export_now_does_not_duplicate_throw_message(self):
 		item = self.make_catalog_item()
 		self.make_item_content(item.name)

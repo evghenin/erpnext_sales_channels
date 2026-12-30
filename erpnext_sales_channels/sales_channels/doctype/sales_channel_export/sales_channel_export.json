@@ -10,6 +10,7 @@
   "export_method",
   "export_format",
   "include_images",
+  "overwrite_existing_file",
   "disabled",
   "column_break_kpdn",
   "schedule",
@@ -94,6 +95,13 @@
    "fieldname": "include_images",
    "fieldtype": "Check",
    "label": "Include Images"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.export_method=='FTP' || doc.export_method=='Google Drive'",
+   "fieldname": "overwrite_existing_file",
+   "fieldtype": "Check",
+   "label": "Overwrite Existing File"
   },
   {
    "depends_on": "eval:doc.export_method=='Email'",
@@ -240,7 +248,7 @@
   },
   {
    "fieldname": "last_error",
-   "fieldtype": "Small Text",
+   "fieldtype": "Long Text",
    "label": "Last Error",
    "read_only": 1
   },
@@ -257,7 +265,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-30 11:24:00.000000",
+ "modified": "2026-12-31 00:40:00.000000",
  "modified_by": "Administrator",
  "module": "Sales Channels",
  "name": "Sales Channel Export",

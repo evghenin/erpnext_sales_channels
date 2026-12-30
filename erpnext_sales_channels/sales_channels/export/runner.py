@@ -4,6 +4,7 @@
 import os
 import shutil
 import tempfile
+from collections import OrderedDict
 from urllib.parse import urlparse
 
 import frappe
@@ -26,7 +27,7 @@ def run_export(export_name):
 		if not catalog["items"]:
 			status = "Failed"
 			error = empty_catalog_report(catalog)
-			return
+			return catalog
 
 		image_paths = None
 		images_dir = None
@@ -53,6 +54,7 @@ def run_export(export_name):
 		)
 		status = "Success"
 		error = ""
+		return catalog
 	except Exception as exc:
 		status = "Failed"
 		error = str(exc)
@@ -63,22 +65,44 @@ def run_export(export_name):
 		shutil.rmtree(temp_dir, ignore_errors=True)
 
 
+def skipped_lines(skipped):
+	lines = []
+	for row in skipped or []:
+		code = row.get("item_code") or "-"
+		reason = row.get("reason") or _("Unknown reason")
+		lines.append(f"{code}: {reason}")
+	return "\n".join(lines)
+
+
+def skipped_summary(skipped):
+	counts = OrderedDict()
+	for row in skipped or []:
+		reason = row.get("reason") or _("Unknown reason")
+		counts[reason] = counts.get(reason, 0) + 1
+	return "\n".join(_("{0}: {1}").format(reason, count) for reason, count in counts.items())
+
+
+def skipped_report(skipped):
+	summary = skipped_summary(skipped)
+	lines = skipped_lines(skipped)
+	if summary and lines:
+		return f"{summary}\n\n{lines}"
+	return summary or lines
+
+
 def empty_catalog_report(catalog):
-	skipped = catalog.get("skipped") or []
-	if skipped:
-		return _("No items to export. {0}").format(
-			"; ".join(f"{row.get('item_code') or '-'}: {row.get('reason')}" for row in skipped[:20])
-		)
-	return _("No items to export.")
+	parts = [_("No items to export.")]
+	detail = skipped_report(catalog.get("skipped"))
+	if detail:
+		parts.append(detail)
+	return "\n\n".join(parts)
 
 
 def update_status(export_name, catalog, status, error):
 	skipped = catalog.get("skipped") or []
 	summary = error
 	if skipped and not summary:
-		summary = "; ".join(
-			f"{row.get('item_code') or '-'}: {row.get('reason')}" for row in skipped[:20]
-		)
+		summary = skipped_report(skipped)
 	frappe.db.set_value(
 		"Sales Channel Export",
 		export_name,
@@ -138,17 +162,25 @@ def export_now(sales_channel_export):
 	):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
+	catalog = {"items": [], "skipped": []}
 	try:
-		run_export(export_doc.name)
+		catalog = run_export(export_doc.name) or catalog
 	except Exception as exc:
 		# frappe.throw already queued the original message; wrapping it again duplicates the dialog.
 		if frappe.message_log:
 			raise
 		frappe.throw(_("Export failed: {0}").format(exc))
 
-	return frappe.db.get_value(
+	result = frappe.db.get_value(
 		"Sales Channel Export",
 		export_doc.name,
 		["last_run_status", "last_exported_count", "last_skipped_count", "last_error"],
 		as_dict=True,
 	)
+	summary = skipped_summary(catalog.get("skipped"))
+	if result.last_run_status == "Failed":
+		headline = (result.last_error or "").split("\n", 1)[0]
+		if headline and ": " not in headline:
+			summary = "\n".join(part for part in (headline, summary) if part)
+	result["skip_summary"] = summary
+	return result

@@ -7,6 +7,11 @@ from ftplib import FTP, error_perm
 import frappe
 from frappe import _
 
+from erpnext_sales_channels.sales_channels.export.filename import (
+	catalog_upload_filename,
+	should_overwrite_existing_file,
+)
+
 
 class FTPConnector:
 	def send(self, export_doc, package):
@@ -23,8 +28,12 @@ class FTPConnector:
 		if remote_path:
 			self._cwd(ftp, remote_path)
 
+		filename = catalog_upload_filename(
+			package["filename"],
+			should_overwrite_existing_file(export_doc),
+		)
 		with open(package["path"], "rb") as handle:
-			ftp.storbinary(f"STOR {package['filename']}", handle)
+			ftp.storbinary(f"STOR {filename}", handle)
 
 		if package.get("images_dir"):
 			self._cwd(ftp, "images")

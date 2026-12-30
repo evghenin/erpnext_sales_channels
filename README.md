@@ -1,6 +1,6 @@
 # ERPNext Sales Channels
 
-Version **1.1**. App for ERPNext v15.
+Version **1.2**. App for ERPNext v15.
 
 This app keeps a product catalog for websites, marketplaces, and other sales channels. ERPNext still holds the operational Item data: code, stock name, accounting description, prices, and stock. Storefront name, description, and photos are filled in separately. The finished catalog can be sent by email, uploaded to FTP, or saved to Google Drive.
 
@@ -83,6 +83,8 @@ Delivery methods:
 - **FTP** uploads the file to a server. Photos can also be uploaded to an `images` folder.
 - **Google Drive** uploads the file to a Google Drive folder. Enable **Google Settings**, save the export, then click **Authorize Google Drive Access**. Photos can also be placed next to the file, in an `images` folder.
 
+For FTP and Google Drive, **Overwrite Existing File** is on by default. The catalog file already on the host is replaced. If the option is off, a new file is created and the UTC timestamp `YYYYMMDDHHIISS` is added to the file name.
+
 File formats: **JSON**, **XML**, **Excel**.
 
 Schedule:
@@ -93,7 +95,7 @@ Schedule:
 
 The scheduler checks due exports every hour and uses the hour from **Time**. The same export does not run twice in the same hour.
 
-The catalog file is not stored in ERPNext. After a run, the export form keeps the status, time, exported and skipped item counts, and the error text.
+The catalog file is not stored in ERPNext. After a run, the export form keeps the status, time, exported and skipped item counts, and a report. The report starts with skipped items grouped by reason, then lists each skipped item on its own line with the item code and the reason.
 
 If the catalog has no items, the file is not sent or uploaded. The export is marked **Failed**, and the reason is written to the report.
 
