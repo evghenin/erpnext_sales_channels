@@ -1,6 +1,6 @@
 # ERPNext Sales Channels
 
-Version **1.0**. App for ERPNext v15.
+Version **1.1**. App for ERPNext v15.
 
 This app keeps a product catalog for websites, marketplaces, and other sales channels. ERPNext still holds the operational Item data: code, stock name, accounting description, prices, and stock. Storefront name, description, and photos are filled in separately. The finished catalog can be sent by email, uploaded to FTP, or saved to Google Drive.
 
@@ -54,6 +54,7 @@ On the card:
 - fill in the name and description for each active language
 - edit the description as HTML
 - in **Images**, choose only public images attached to that Item
+- open a photo from the full image URL shown in the table
 - mark one photo as **Cover**. If no cover is selected, the first table row becomes the cover on save
 
 An Item without **Item Content** is left out of the catalog.
@@ -66,11 +67,11 @@ Category and color are free text on the channel card. There is no separate categ
 
 Use the **Content** tab when this channel needs a different name, description, or photos from the default card. These inheritance flags are on by default:
 
-- **Item Name From Default**
-- **Description From Default**
-- **Images From Default**
+- **Use Name from Item Content**
+- **Use Description from Item Content**
+- **Use Images from Item Content**
 
-While a flag is on, the channel uses the value from **Item Content**. Unchecking the flag copies the current value onto the channel card so it can be edited. Checking the flag again clears the channel value.
+While a flag is on, the channel uses the value from **Item Content**. Default photos stay visible in the Images table and cannot be edited. Unchecking the flag copies the current value onto the channel card so it can be edited. Checking the flag again clears the channel value. Each photo row shows the full image URL as a link.
 
 ## Catalog export
 

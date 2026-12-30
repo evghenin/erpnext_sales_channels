@@ -37,24 +37,7 @@ frappe.ui.form.on("Sales Channel Item", {
 	},
 
 	async use_default_images(frm) {
-		if (frm.doc.use_default_images) {
-			frm.clear_table("content_images");
-			frm.refresh_field("content_images");
-			return;
-		}
-
-		if ((frm.doc.content_images || []).length) {
-			return;
-		}
-
-		const defaults = frm._default_content || (await get_default_images(frm.doc.item_code));
-		(defaults.images || []).forEach((row) => {
-			frm.add_child("content_images", {
-				image: row.image,
-				is_cover: row.is_cover ? 1 : 0,
-			});
-		});
-		frm.refresh_field("content_images");
+		await erpnext_sales_channels.content_tabs.sync_channel_images(frm, true);
 		erpnext_sales_channels.content_tabs.set_item_image_options(frm, "content_images", frm.doc.item_code);
 	},
 
@@ -72,15 +55,6 @@ frappe.ui.form.on("Sales Channel Item Image", {
 		erpnext_sales_channels.content_tabs.keep_single_cover(frm, "content_images", cdn);
 	},
 });
-
-async function get_default_images(item_code) {
-	if (!item_code || !(await frappe.db.exists("Item Content", item_code))) {
-		return { images: [] };
-	}
-
-	const doc = await frappe.db.get_doc("Item Content", item_code);
-	return { images: doc.images || [] };
-}
 
 function set_index_key(frm) {
 	if (frm.doc.sales_channel && frm.doc.item_code) {

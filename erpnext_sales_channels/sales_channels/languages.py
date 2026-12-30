@@ -125,8 +125,31 @@ def delete_language_content(language):
 @frappe.whitelist()
 def get_active_languages(sales_channel=None):
 	if sales_channel:
-		return get_channel_languages(sales_channel)
-	return get_global_languages()
+		languages = get_channel_languages(sales_channel)
+	else:
+		languages = get_global_languages()
+	return get_language_options(languages)
+
+
+def get_language_options(languages):
+	if not languages:
+		return []
+
+	names = {
+		row.name: row.language_name
+		for row in frappe.get_all(
+			"Language",
+			filters={"name": ["in", languages]},
+			fields=["name", "language_name"],
+		)
+	}
+	return [
+		{
+			"language": language,
+			"language_name": names.get(language) or language,
+		}
+		for language in languages
+	]
 
 
 @frappe.whitelist()

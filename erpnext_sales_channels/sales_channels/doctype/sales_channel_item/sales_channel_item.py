@@ -7,6 +7,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt, getdate
 
+from erpnext_sales_channels.sales_channels.item_image import set_item_image
+
 
 class SalesChannelItem(Document):
 	def autoname(self):
@@ -16,6 +18,8 @@ class SalesChannelItem(Document):
 
 	def validate(self):
 		self.set_index_key()
+		self.set_sales_channel_name()
+		set_item_image(self, "item_code")
 		self.validate_channel()
 		self.validate_barcode()
 		self.set_weight_per_unit()
@@ -24,6 +28,13 @@ class SalesChannelItem(Document):
 	def set_index_key(self):
 		if self.sales_channel and self.item_code:
 			self.index_key = f"{self.sales_channel}::{self.item_code}"
+
+	def set_sales_channel_name(self):
+		if not self.sales_channel:
+			self.sales_channel_name = None
+			return
+
+		self.sales_channel_name = frappe.db.get_value("Sales Channel", self.sales_channel, "channel_name")
 
 	def validate_channel(self):
 		if not self.sales_channel:
@@ -108,12 +119,6 @@ class SalesChannelItem(Document):
 			self.content_images = []
 		else:
 			validate_item_images(self.item_code, self.content_images)
-
-	@property
-	def sales_channel_name(self):
-		if not self.sales_channel:
-			return None
-		return frappe.db.get_value("Sales Channel", self.sales_channel, "channel_name")
 
 	@property
 	def selling_rate(self):

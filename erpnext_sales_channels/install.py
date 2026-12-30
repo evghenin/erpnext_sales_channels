@@ -19,6 +19,9 @@ def after_install():
 
 def after_migrate():
 	ensure_roles()
+	from erpnext_sales_channels.sales_channels.item_image import backfill_item_images
+
+	backfill_item_images()
 
 
 def adopt_existing_sales_channels_schema():
