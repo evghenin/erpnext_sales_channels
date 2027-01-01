@@ -37,6 +37,16 @@ def is_shared_drive_configured():
 	)
 
 
+def resolve_catalog_folder(export_doc):
+	"""Return the Google Drive folder ID for the catalog file, or None for other export methods."""
+	if export_doc.export_method != "Google Drive":
+		return None
+	folder = drive_folder_id(export_doc.get("drive_folder_id"), _("Google Drive Folder"))
+	if not folder:
+		frappe.throw(_("Set the Google Drive folder for the catalog file in this export."))
+	return folder
+
+
 def resolve_images_folder(export_doc):
 	"""Return the FTP path or Google Drive folder ID for images, or None if images are not uploaded."""
 	storage = images_storage(export_doc)
@@ -47,8 +57,8 @@ def resolve_images_folder(export_doc):
 		if not is_shared_drive_configured():
 			frappe.throw(
 				_(
-					"Set the Google Drive images folder and authorize access in Sales Channels Settings, or choose ERPNext File Link."
-				)
+					"Set the Google Drive images folder and authorize access in {0}, or choose ERPNext File Link."
+				).format(settings_link())
 			)
 		return drive_folder_id(
 			frappe.db.get_single_value("Sales Channels Settings", "shared_images_drive_folder")
@@ -69,17 +79,22 @@ def resolve_images_folder(export_doc):
 	if shared:
 		frappe.throw(
 			_(
-				"Set the shared images folder for {0} in Sales Channels Settings, or turn off Use Shared Images Folder."
-			).format(export_doc.export_method)
+				"Set the shared images folder for {0} in {1}, or turn off Use Shared Images Folder."
+			).format(export_doc.export_method, settings_link())
 		)
 	frappe.throw(_("Set the images folder for this export, or turn on Use Shared Images Folder."))
+
+
+def settings_link():
+	return f"<a href='/app/sales-channels-settings'>{_('Sales Channels Settings')}</a>"
 
 
 def normalize_ftp_path(value):
 	return "/".join(part.strip() for part in (value or "").split("/") if part.strip())
 
 
-def drive_folder_id(value):
+def drive_folder_id(value, label=None):
+	"""Get the folder ID from a link or ID. label is the field name for the error message."""
 	value = (value or "").strip()
 	if not value:
 		return ""
@@ -91,7 +106,7 @@ def drive_folder_id(value):
 		folder_id = match.group(1) if match else (parse_qs(url.query).get("id") or [""])[0]
 
 	if not re.fullmatch(r"[A-Za-z0-9_-]+", folder_id):
-		frappe.throw(_("Google Drive images folder must be a folder link or ID."))
+		frappe.throw(_("{0} must be a folder link or ID.").format(label or _("Google Drive Images Folder")))
 	return folder_id
 
 

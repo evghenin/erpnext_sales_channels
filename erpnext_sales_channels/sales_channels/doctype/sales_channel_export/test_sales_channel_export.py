@@ -33,6 +33,7 @@ from erpnext_sales_channels.sales_channels.export.filename import catalog_upload
 from erpnext_sales_channels.sales_channels.export.images import (
 	drive_folder_id,
 	remote_image_matches,
+	resolve_catalog_folder,
 	resolve_images_folder,
 )
 from erpnext_sales_channels.sales_channels.export.progress import ExportProgress
@@ -264,6 +265,15 @@ class TestSalesChannelExport(FrappeTestCase):
 		self.assertEqual(drive_folder_id(None), "")
 		for value in ("my folder", "https://drive.google.com/drive/my-drive"):
 			self.assertRaises(frappe.ValidationError, drive_folder_id, value)
+
+	def test_catalog_folder_accepts_link_and_is_required(self):
+		link = "https://drive.google.com/drive/folders/1AbC_d-E?usp=sharing"
+		export_doc = frappe._dict(export_method="Google Drive", drive_folder_id=link)
+		self.assertEqual(resolve_catalog_folder(export_doc), "1AbC_d-E")
+		for value in (None, " ", "My folder"):
+			export_doc.drive_folder_id = value
+			self.assertRaises(frappe.ValidationError, resolve_catalog_folder, export_doc)
+		self.assertIsNone(resolve_catalog_folder(frappe._dict(export_method="FTP")))
 
 	def test_images_folder_comes_from_settings_or_export(self):
 		self._set_shared_folders("/shared/images/", "shared-id")
@@ -674,7 +684,8 @@ class TestSalesChannelExport(FrappeTestCase):
 		export_doc = frappe._dict(
 			{
 				"name": "SAL-SCH-EXP-00001",
-				"drive_folder_id": "folder-1",
+				"export_method": "Google Drive",
+				"drive_folder_id": "https://drive.google.com/drive/folders/folder-1",
 				"overwrite_existing_file": overwrite,
 			}
 		)

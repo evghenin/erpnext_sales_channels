@@ -21,7 +21,11 @@ from erpnext_sales_channels.sales_channels.export.errors import (
 	skip_advice,
 	translate_skip_reason,
 )
-from erpnext_sales_channels.sales_channels.export.images import images_storage, resolve_images_folder
+from erpnext_sales_channels.sales_channels.export.images import (
+	images_storage,
+	resolve_catalog_folder,
+	resolve_images_folder,
+)
 from erpnext_sales_channels.sales_channels.export.progress import (
 	ExportProgress,
 	get_state,
@@ -42,6 +46,7 @@ def run_export(export_name, report=None):
 	error = ""
 	service = None
 	try:
+		resolve_catalog_folder(export_doc)
 		images_folder = resolve_images_folder(export_doc)
 		report(stage="processing")
 		catalog = build_catalog(

@@ -35,10 +35,9 @@
   "ftp_path",
   "ftp_passive",
   "google_drive_section",
-  "drive_folder_name",
-  "authorize_google_drive_access",
-  "column_break_drive",
   "drive_folder_id",
+  "column_break_drive",
+  "authorize_google_drive_access",
   "refresh_token",
   "authorization_code",
   "status_section",
@@ -117,7 +116,7 @@
   {
    "default": "1",
    "depends_on": "eval:doc.include_images && (doc.export_method=='FTP' || doc.export_method=='Google Drive')",
-   "description": "The folder is set in Sales Channels Settings.",
+   "description": "The folder is set in <a href=\"/app/sales-channels-settings\">Sales Channels Settings</a>.",
    "fieldname": "use_shared_images_folder",
    "fieldtype": "Check",
    "label": "Use Shared Images Folder"
@@ -221,13 +220,6 @@
    "label": "Google Drive"
   },
   {
-   "depends_on": "eval:doc.export_method=='Google Drive'",
-   "fieldname": "drive_folder_name",
-   "fieldtype": "Data",
-   "label": "Folder Name",
-   "mandatory_depends_on": "eval:doc.export_method=='Google Drive'"
-  },
-  {
    "depends_on": "eval:doc.export_method=='Google Drive' && !doc.__islocal",
    "fieldname": "authorize_google_drive_access",
    "fieldtype": "Button",
@@ -238,10 +230,12 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval:doc.export_method=='Google Drive'",
+   "description": "Folder link or ID. The Google account used for the export must be able to edit this folder.",
    "fieldname": "drive_folder_id",
    "fieldtype": "Data",
-   "label": "Folder ID",
-   "read_only": 1
+   "label": "Google Drive Folder",
+   "mandatory_depends_on": "eval:doc.export_method=='Google Drive'"
   },
   {
    "fieldname": "refresh_token",
@@ -329,7 +323,7 @@
   }
  ],
  "links": [],
- "modified": "2027-01-01 13:54:36.561224",
+ "modified": "2027-01-01 15:15:00.000000",
  "modified_by": "Administrator",
  "module": "Sales Channels",
  "name": "Sales Channel Export",
