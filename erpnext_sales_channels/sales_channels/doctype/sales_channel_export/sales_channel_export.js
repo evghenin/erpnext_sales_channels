@@ -1,5 +1,8 @@
 frappe.ui.form.on("Sales Channel Export", {
 	refresh(frm) {
+		set_translated_title(frm);
+		set_email_images_options(frm);
+
 		if (frm.doc.export_method === "Google Drive" && !frm.is_new()) {
 			frappe.db.get_value("Google Settings", "Google Settings", "enable").then((value) => {
 				const enabled = value && value.message && value.message.enable;
@@ -21,14 +24,12 @@ frappe.ui.form.on("Sales Channel Export", {
 
 		if (!frm.is_new()) {
 			frm.add_custom_button(__("Export Now"), () => {
-				frappe.call({
-					method: "erpnext_sales_channels.sales_channels.export.runner.export_now",
-					args: { sales_channel_export: frm.doc.name },
-					freeze: true,
-					callback(r) {
+				const name = frm.doc.name;
+				erpnext_sales_channels.run_export(name, () => {
+					// The user may have opened another export or started editing meanwhile.
+					if (frm.doc.name === name && !frm.is_dirty()) {
 						frm.reload_doc();
-						show_export_result(r.message);
-					},
+					}
 				});
 			});
 		}
@@ -50,24 +51,40 @@ frappe.ui.form.on("Sales Channel Export", {
 	},
 });
 
-function show_export_result(result) {
-	if (!result) {
+// Frappe translates the form title without a context, so "Email" gets the site-wide translation.
+// Set the title again with the translation used in this form.
+function set_translated_title(frm) {
+	if (frm.is_new() || !frm.doc.export_method) {
 		return;
 	}
+	const title = __(frm.doc.export_method, null, frm.doctype);
+	frm.page.set_title(title, null, true, `${title} - ${frm.docname}`);
+}
 
-	const exported = result.last_exported_count || 0;
-	const skipped = result.last_skipped_count || 0;
-	const failed = result.last_run_status === "Failed";
-	const lines = [__("Exported Items: {0}. Skipped Items: {1}.", [exported, skipped])];
-	const detail = result.skip_summary || (failed ? result.last_error : "");
-	if (detail) {
-		lines.push("");
-		lines.push(...String(detail).split("\n"));
-	}
-
-	frappe.msgprint({
-		title: failed ? __("Export Failed") : __("Export Completed"),
-		indicator: failed ? "red" : skipped ? "orange" : "green",
-		message: lines.map((line) => frappe.utils.escape_html(line)).join("<br>"),
-	});
+// Offer the shared Google Drive folder only when it is set up. Keep it if it is already selected.
+function set_email_images_options(frm) {
+	const erpnext_link = "ERPNext File Link";
+	const shared_drive = "Shared Google Drive Folder";
+	frappe
+		.xcall("erpnext_sales_channels.sales_channels.export.images.is_shared_drive_configured")
+		.then((configured) => {
+			const show_drive = configured || frm.doc.email_images === shared_drive;
+			frm.set_df_property(
+				"email_images",
+				"options",
+				show_drive ? [erpnext_link, shared_drive] : [erpnext_link]
+			);
+			frm.set_df_property(
+				"email_images",
+				"description",
+				configured
+					? __("What the image links in the catalog point to.")
+					: __(
+							"To use the shared Google Drive folder, set the folder and authorize access in {0}.",
+							[
+								`<a href="/app/sales-channels-settings">${__("Sales Channels Settings")}</a>`,
+							]
+					  )
+			);
+		});
 }

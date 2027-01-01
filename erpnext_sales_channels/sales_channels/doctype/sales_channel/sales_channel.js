@@ -13,17 +13,11 @@ frappe.ui.form.on("Sales Channel", {
 			.then((exports) => {
 				(exports || []).forEach((row) => {
 					frm.add_custom_button(
-						__("Export Now: {0} {1}", [row.export_method, row.export_format]),
-						() => {
-							frappe.call({
-								method: "erpnext_sales_channels.sales_channels.export.runner.export_now",
-								args: { sales_channel_export: row.name },
-								freeze: true,
-								callback(r) {
-									show_export_result(r.message);
-								},
-							});
-						},
+						__("Export Now: {0} {1}", [
+							__(row.export_method, null, "Sales Channel Export"),
+							__(row.export_format, null, "Sales Channel Export"),
+						]),
+						() => erpnext_sales_channels.run_export(row.name),
 						__("Actions")
 					);
 				});
@@ -54,25 +48,3 @@ frappe.ui.form.on("Sales Channel", {
 		}));
 	},
 });
-
-function show_export_result(result) {
-	if (!result) {
-		return;
-	}
-
-	const exported = result.last_exported_count || 0;
-	const skipped = result.last_skipped_count || 0;
-	const failed = result.last_run_status === "Failed";
-	const lines = [__("Exported Items: {0}. Skipped Items: {1}.", [exported, skipped])];
-	const detail = result.skip_summary || (failed ? result.last_error : "");
-	if (detail) {
-		lines.push("");
-		lines.push(...String(detail).split("\n"));
-	}
-
-	frappe.msgprint({
-		title: failed ? __("Export Failed") : __("Export Completed"),
-		indicator: failed ? "red" : skipped ? "orange" : "green",
-		message: lines.map((line) => frappe.utils.escape_html(line)).join("<br>"),
-	});
-}

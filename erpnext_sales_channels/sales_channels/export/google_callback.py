@@ -6,7 +6,10 @@ import json
 import frappe
 from frappe.integrations import google_oauth
 
-from erpnext_sales_channels.sales_channels.export.connectors.google_drive import authorize_access
+from erpnext_sales_channels.sales_channels.export.connectors.google_drive import (
+	authorize_access,
+	complete_shared_drive_authorization,
+)
 
 
 @frappe.whitelist(methods=["GET"])
@@ -19,18 +22,22 @@ def callback(state: str, code: str | None = None, error: str | None = None):
 
 
 def get_export_oauth_state(state: str) -> dict | None:
-	"""Return Sales Channel Export OAuth state from a cache token or legacy JSON."""
+	"""Return this app's OAuth state (export or settings) from a cache token or legacy JSON."""
 	cached = peek_cached_oauth_state(state)
 	if isinstance(cached, dict):
-		if not cached.get("sales_channel_export"):
+		if not is_own_oauth_state(cached):
 			return None
 		consumed = consume_cached_oauth_state(state)
 		return consumed if isinstance(consumed, dict) else None
 
 	parsed = parse_json_oauth_state(state)
-	if isinstance(parsed, dict) and parsed.get("sales_channel_export"):
+	if isinstance(parsed, dict) and is_own_oauth_state(parsed):
 		return parsed
 	return None
+
+
+def is_own_oauth_state(state: dict) -> bool:
+	return bool(state.get("sales_channel_export") or state.get("sales_channels_settings"))
 
 
 def peek_cached_oauth_state(state: str):
@@ -59,7 +66,10 @@ def parse_json_oauth_state(state: str):
 def complete_export_authorization(parsed: dict, code: str | None, error: str | None):
 	redirect = parsed.get("redirect") or "/app"
 	if not error and code:
-		authorize_access(parsed["sales_channel_export"], reauthorize=0, code=code)
+		if parsed.get("sales_channels_settings"):
+			complete_shared_drive_authorization(parsed["sales_channels_settings"], code)
+		else:
+			authorize_access(parsed["sales_channel_export"], reauthorize=0, code=code)
 		frappe.db.commit()
 	frappe.local.response["type"] = "redirect"
 	frappe.local.response["location"] = redirect

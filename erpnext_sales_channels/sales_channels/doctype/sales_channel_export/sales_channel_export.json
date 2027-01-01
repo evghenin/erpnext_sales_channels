@@ -1,6 +1,5 @@
 {
  "actions": [],
- "allow_rename": 0,
  "autoname": "SAL-SCH-EXP-.#####",
  "creation": "2026-12-30 01:10:00",
  "doctype": "DocType",
@@ -9,22 +8,30 @@
   "sales_channel",
   "export_method",
   "export_format",
-  "include_images",
   "overwrite_existing_file",
   "disabled",
+  "column_break_okbh",
+  "include_images",
+  "email_images",
+  "use_shared_images_folder",
+  "images_ftp_path",
+  "images_drive_folder",
   "column_break_kpdn",
   "schedule",
   "schedule_weekday",
   "schedule_time",
   "email_section",
   "email_recipients",
+  "column_break_emrv",
   "email_subject",
   "email_message",
   "ftp_section",
   "ftp_host",
   "ftp_port",
+  "column_break_cdcy",
   "ftp_user",
   "ftp_password",
+  "column_break_wfrl",
   "ftp_path",
   "ftp_passive",
   "google_drive_section",
@@ -35,10 +42,12 @@
   "refresh_token",
   "authorization_code",
   "status_section",
+  "column_break_bfyf",
   "last_run_on",
   "last_run_status",
   "last_exported_count",
   "last_skipped_count",
+  "column_break_rfgl",
   "last_error"
  ],
  "fields": [
@@ -90,11 +99,42 @@
    "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
   },
   {
+   "default": "ERPNext File Link",
+   "depends_on": "eval:doc.export_method=='Email'",
+   "description": "What the image links in the catalog point to.",
+   "fieldname": "email_images",
+   "fieldtype": "Select",
+   "label": "Images",
+   "options": "ERPNext File Link\nShared Google Drive Folder"
+  },
+  {
    "default": "0",
    "depends_on": "eval:doc.export_method=='FTP' || doc.export_method=='Google Drive'",
    "fieldname": "include_images",
    "fieldtype": "Check",
    "label": "Include Images"
+  },
+  {
+   "default": "1",
+   "depends_on": "eval:doc.include_images && (doc.export_method=='FTP' || doc.export_method=='Google Drive')",
+   "description": "The folder is set in Sales Channels Settings.",
+   "fieldname": "use_shared_images_folder",
+   "fieldtype": "Check",
+   "label": "Use Shared Images Folder"
+  },
+  {
+   "depends_on": "eval:doc.include_images && !doc.use_shared_images_folder && doc.export_method=='FTP'",
+   "description": "Path from the FTP user's root folder, not from Remote Path.",
+   "fieldname": "images_ftp_path",
+   "fieldtype": "Data",
+   "label": "FTP Images Path"
+  },
+  {
+   "depends_on": "eval:doc.include_images && !doc.use_shared_images_folder && doc.export_method=='Google Drive'",
+   "description": "Folder link or ID. Anyone with the link will be able to view this folder, so keep only images in it.",
+   "fieldname": "images_drive_folder",
+   "fieldtype": "Data",
+   "label": "Google Drive Images Folder"
   },
   {
    "default": "1",
@@ -262,10 +302,34 @@
   {
    "fieldname": "column_break_kpdn",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_bfyf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_rfgl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_okbh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_emrv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_cdcy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_wfrl",
+   "fieldtype": "Column Break"
   }
  ],
  "links": [],
- "modified": "2026-12-31 00:40:00.000000",
+ "modified": "2027-01-01 13:54:36.561224",
  "modified_by": "Administrator",
  "module": "Sales Channels",
  "name": "Sales Channel Export",

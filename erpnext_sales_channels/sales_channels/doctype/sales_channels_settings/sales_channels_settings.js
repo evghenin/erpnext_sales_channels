@@ -1,4 +1,30 @@
 frappe.ui.form.on("Sales Channels Settings", {
+	refresh(frm) {
+		frm.set_df_property(
+			"authorize_shared_drive",
+			"label",
+			frm.doc.shared_drive_refresh_token
+				? __("Reauthorize Google Drive Access")
+				: __("Authorize Google Drive Access")
+		);
+	},
+
+	async authorize_shared_drive(frm) {
+		// Google returns to this page, so unsaved changes would be lost.
+		if (frm.is_dirty()) {
+			await frm.save();
+			if (frm.is_dirty()) {
+				return;
+			}
+		}
+		const result = await frappe.xcall(
+			"erpnext_sales_channels.sales_channels.export.connectors.google_drive.authorize_shared_drive"
+		);
+		if (result && result.url) {
+			window.location.href = result.url;
+		}
+	},
+
 	before_save(frm) {
 		if (frm._language_deletion_confirmed) {
 			frm._language_deletion_confirmed = false;

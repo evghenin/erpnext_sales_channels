@@ -1,0 +1,30 @@
+.export-progress .progress {
+	margin-bottom: 8px;
+}
+
+.export-progress .description {
+	margin-bottom: 16px;
+}
+
+.export-progress-list,
+.export-result ul {
+	margin: 0;
+	padding-left: 18px;
+}
+
+.export-progress-list li + li,
+.export-result li + li {
+	margin-top: 6px;
+}
+
+.export-progress-list {
+	font-variant-numeric: tabular-nums;
+}
+
+.export-result p {
+	margin-bottom: 6px;
+}
+
+.export-result > div + div {
+	margin-top: 16px;
+}
