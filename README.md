@@ -1,6 +1,6 @@
 # ERPNext Sales Channels
 
-Version **1.3**. App for ERPNext v15.
+Version **1.4**. App for ERPNext v15.
 
 This app keeps a product catalog for websites, marketplaces, and other sales channels. ERPNext still holds the operational Item data: code, stock name, accounting description, prices, and stock. Storefront name, description, and photos are filled in separately. The finished catalog can be sent by email, uploaded to FTP, or saved to Google Drive.
 
@@ -83,7 +83,7 @@ Delivery methods:
 
 - **Email** sends the file through ERPNext outgoing mail. A default outgoing Email Account is required.
 - **FTP** uploads the file to a server. Turn on **Include Images** to upload photos too.
-- **Google Drive** uploads the file to a Google Drive folder. Enable **Google Settings**, save the export, then click **Authorize Google Drive Access**. Turn on **Include Images** to upload photos too.
+- **Google Drive** uploads the file to the folder set in **Google Drive Folder**: paste the folder link or ID. Enable **Google Settings**, save the export, then click **Authorize Google Drive Access**. Turn on **Include Images** to upload photos too.
 
 ### Images folder
 
@@ -192,6 +192,8 @@ bench restart
 On a development setup, restart `bench start` instead of running `bench restart`. Then reload the page in the browser.
 
 After updating from version 1.2, FTP exports with photos keep using their current `images` folder. Google Drive exports with photos need **Google Drive Images Folder** or the shared folder to be set by hand.
+
+In version 1.3 and earlier, Google Drive exports had **Folder Name**, and the folder was found or created by that name. Exports that have already run keep their folder. Exports that have never run need **Google Drive Folder** to be set by hand.
 
 ## License
 

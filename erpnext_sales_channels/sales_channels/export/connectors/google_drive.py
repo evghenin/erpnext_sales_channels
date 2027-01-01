@@ -21,6 +21,7 @@ from erpnext_sales_channels.sales_channels.export.images import (
 	images_storage_key,
 	load_image_fingerprints,
 	remote_image_matches,
+	resolve_catalog_folder,
 	save_image_fingerprints,
 )
 
@@ -28,7 +29,7 @@ from erpnext_sales_channels.sales_channels.export.images import (
 class GoogleDriveConnector:
 	def send(self, export_doc, package):
 		service = get_drive_service(export_doc)
-		folder_id = ensure_folder(service, export_doc)
+		folder_id = resolve_catalog_folder(export_doc)
 		overwrite = should_overwrite_existing_file(export_doc)
 		filename = catalog_upload_filename(package["filename"], overwrite)
 		upload_file(service, folder_id, package["path"], filename, overwrite=overwrite)
@@ -111,37 +112,6 @@ def get_drive_service(doc, token_field="refresh_token"):
 	oauth = GoogleOAuth("drive")
 	token = oauth.refresh_access_token(refresh_token)
 	return oauth.get_google_service_object(token.get("access_token"), refresh_token)
-
-
-def ensure_folder(service, export_doc):
-	if export_doc.drive_folder_id:
-		return export_doc.drive_folder_id
-
-	folder_name = export_doc.drive_folder_name or export_doc.name
-	folder_id = find_folder(service, folder_name)
-	if not folder_id:
-		folder_id = create_folder(service, folder_name)
-	frappe.db.set_value("Sales Channel Export", export_doc.name, "drive_folder_id", folder_id)
-	export_doc.drive_folder_id = folder_id
-	return folder_id
-
-
-def find_folder(service, name, parent_id=None):
-	safe_name = name.replace("\\", "\\\\").replace("'", "\\'")
-	query = f"mimeType='application/vnd.google-apps.folder' and name='{safe_name}' and trashed=false"
-	if parent_id:
-		query += f" and '{parent_id}' in parents"
-	result = service.files().list(q=query, fields="files(id,name)").execute()
-	files = result.get("files") or []
-	return files[0]["id"] if files else None
-
-
-def create_folder(service, name, parent_id=None):
-	body = {"name": name, "mimeType": "application/vnd.google-apps.folder"}
-	if parent_id:
-		body["parents"] = [parent_id]
-	folder = service.files().create(body=body, fields="id").execute()
-	return folder["id"]
 
 
 def find_file(service, name, parent_id):
