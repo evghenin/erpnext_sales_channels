@@ -398,7 +398,7 @@ class TestSalesChannelCatalog(FrappeTestCase):
 		self.assertIn(f"{second.name}: Item Content is missing", export_doc.last_error)
 		self.assertIn("\n\n", export_doc.last_error)
 
-	def test_export_now_does_not_duplicate_throw_message(self):
+	def test_export_job_reports_error_as_result(self):
 		item = self.make_catalog_item()
 		self.make_item_content(item.name)
 		self.make_price(item.name, self.selling_price_list, 10)
@@ -420,20 +420,24 @@ class TestSalesChannelCatalog(FrappeTestCase):
 		def fail_sendmail(**kwargs):
 			frappe.throw("Please setup default outgoing Email Account from Tools > Email Account")
 
-		from erpnext_sales_channels.sales_channels.export.runner import export_now
+		from erpnext_sales_channels.sales_channels.export.progress import get_state
+		from erpnext_sales_channels.sales_channels.export.runner import run_export_job
 
-		frappe.message_log = []
 		with patch("frappe.sendmail", side_effect=fail_sendmail):
-			with self.assertRaises(frappe.ValidationError):
-				export_now(export_doc.name)
+			run_export_job(export_doc.name, "run-1")
 
-		messages = [
-			frappe.parse_json(row).get("message") if isinstance(row, str) else row.get("message")
-			for row in frappe.message_log
-		]
+		state = get_state(export_doc.name)
+		self.assertTrue(state["finished"])
+		self.assertEqual((state["items_processed"], state["items_total"]), (1, 1))
 		self.assertEqual(
-			messages,
-			["Please setup default outgoing Email Account from Tools > Email Account"],
+			state["result"],
+			{
+				"last_run_status": "Failed",
+				"details": "Please setup default outgoing Email Account from Tools > Email Account",
+			},
+		)
+		self.assertEqual(
+			frappe.db.get_value("Sales Channel Export", export_doc.name, "last_run_status"), "Failed"
 		)
 
 	def test_item_content_rejects_non_image_attachments(self):

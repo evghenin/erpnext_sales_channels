@@ -5,6 +5,8 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from erpnext_sales_channels.sales_channels.export.images import images_storage, resolve_images_folder
+
 
 class SalesChannelExport(Document):
 	def validate(self):
@@ -12,5 +14,7 @@ class SalesChannelExport(Document):
 			frappe.throw(_("Time is required for a scheduled export."))
 		if self.schedule == "Weekly" and not self.schedule_weekday:
 			frappe.throw(_("Weekday is required for a weekly export."))
-		if self.export_method == "Google Drive" and not frappe.db.get_single_value("Google Settings", "enable"):
+		uses_drive = self.export_method == "Google Drive" or images_storage(self) == "Google Drive"
+		if uses_drive and not frappe.db.get_single_value("Google Settings", "enable"):
 			frappe.throw(_("Enable Google Settings before using Google Drive."))
+		resolve_images_folder(self)

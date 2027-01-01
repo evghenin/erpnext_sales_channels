@@ -15,7 +15,7 @@ from erpnext_sales_channels.sales_channels.html_text import clean_description_ht
 from erpnext_sales_channels.sales_channels.languages import get_channel_languages
 
 
-def build_catalog(sales_channel):
+def build_catalog(sales_channel, on_progress=None):
 	channel = frappe.get_doc("Sales Channel", sales_channel)
 	languages = get_channel_languages(channel.name)
 	items = []
@@ -31,7 +31,9 @@ def build_catalog(sales_channel):
 		filters={"sales_channel": channel.name, "disabled": 0},
 		pluck="name",
 	)
-	for name in rows:
+	for index, name in enumerate(rows):
+		if on_progress:
+			on_progress(index, len(rows))
 		channel_item = frappe.get_doc("Sales Channel Item", name)
 		item = frappe.db.get_value(
 			"Item",
@@ -99,6 +101,8 @@ def build_catalog(sales_channel):
 				}
 			)
 
+	if on_progress:
+		on_progress(len(rows), len(rows))
 	return {"items": items, "skipped": skipped}
 
 

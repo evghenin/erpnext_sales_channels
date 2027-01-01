@@ -5,7 +5,13 @@
  "engine": "InnoDB",
  "field_order": [
   "languages",
-  "confirm_language_deletion"
+  "confirm_language_deletion",
+  "shared_images_section",
+  "shared_images_ftp_path",
+  "column_break_shared_images",
+  "shared_images_drive_folder",
+  "authorize_shared_drive",
+  "shared_drive_refresh_token"
  ],
  "fields": [
   {
@@ -20,11 +26,44 @@
    "fieldtype": "Check",
    "hidden": 1,
    "label": "Confirm Language Deletion"
+  },
+  {
+   "fieldname": "shared_images_section",
+   "fieldtype": "Section Break",
+   "label": "Shared Images Folder"
+  },
+  {
+   "description": "Path from the FTP user's root folder. The server and login are taken from each export.",
+   "fieldname": "shared_images_ftp_path",
+   "fieldtype": "Data",
+   "label": "FTP Images Path"
+  },
+  {
+   "fieldname": "column_break_shared_images",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Folder link or ID. Anyone with the link will be able to view this folder, so keep only images in it.",
+   "fieldname": "shared_images_drive_folder",
+   "fieldtype": "Data",
+   "label": "Google Drive Images Folder"
+  },
+  {
+   "description": "Used by Email exports that upload images to the shared folder. Google Drive exports use their own access.",
+   "fieldname": "authorize_shared_drive",
+   "fieldtype": "Button",
+   "label": "Authorize Google Drive Access"
+  },
+  {
+   "fieldname": "shared_drive_refresh_token",
+   "fieldtype": "Password",
+   "hidden": 1,
+   "label": "Shared Drive Refresh Token"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-30 00:50:00.000000",
+ "modified": "2027-01-01 13:05:00.000000",
  "modified_by": "Administrator",
  "module": "Sales Channels",
  "name": "Sales Channels Settings",
